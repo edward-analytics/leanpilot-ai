@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LeanPilot AI — Continuous Improvement</title>
 <style>
 :root{--navy:#10243a;--blue:#2563eb;--teal:#0f9d8a;--bg:#f4f7fb;--ink:#172b43;--muted:#64748b;--line:#e2e8f0}
@@ -12,10 +13,13 @@ main{max-width:1120px;margin:28px auto;padding:0 20px}.intro{margin-bottom:20px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;box-shadow:0 5px 20px #10243a08}.panel h2{font-size:17px;margin:0 0 5px}.sub{color:var(--muted);font-size:13px;margin:0 0 16px}
 label{display:block;font-size:13px;font-weight:650;margin:12px 0 6px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;color:var(--ink);background:#fff}textarea{min-height:112px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #2563eb20;border-color:var(--blue)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.btn{border:0;border-radius:9px;padding:11px 16px;font-weight:750;cursor:pointer}.primary{background:var(--blue);color:#fff}.secondary{background:#eaf1ff;color:#1d4ed8}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:17px}.notice{font-size:12px;color:var(--muted);background:#f8fafc;border-radius:9px;padding:11px;margin-top:14px}
-.pill{display:inline-block;background:#e6f7f3;color:#087e70;padding:4px 9px;border-radius:30px;font-size:11px;font-weight:800}.result{display:none}.result.show{display:block}.card{border:1px solid var(--line);border-radius:11px;padding:14px;margin:11px 0}.card h3{font-size:14px;margin:0 0 6px}.card p,.card li{font-size:13px;color:#52647a}.card p{margin:0}.card ul{padding-left:19px;margin:7px 0 0}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.kpi{background:#f7fafc;border:1px solid var(--line);border-radius:10px;padding:11px}.kpi small{display:block;color:var(--muted);font-size:11px}.kpi strong{font-size:14px}.meter{height:9px;background:#e8eef5;border-radius:20px;overflow:hidden;margin-top:8px}.meter span{display:block;height:100%;background:var(--teal);width:0}.error{color:#b42318;background:#fff1f0;border:1px solid #ffd0cc;padding:10px;border-radius:9px;font-size:13px;display:none}.loading{opacity:.65;pointer-events:none}
+.pill{display:inline-block;background:#e6f7f3;color:#087e70;padding:4px 9px;border-radius:30px;font-size:11px;font-weight:800}.result{display:none}.result.show{display:block}.card{border:1px solid var(--line);border-radius:11px;padding:14px;margin:11px 0}.card h3{font-size:14px;margin:0 0 6px}.card p,.card li{font-size:13px;color:#52647a}.card p{margin:0}.card ul,.card ol{padding-left:19px;margin:7px 0 0}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:15px 0}.kpi{background:#f7fafc;border:1px solid var(--line);border-radius:10px;padding:11px}.kpi small{display:block;color:var(--muted);font-size:11px}.kpi strong{font-size:14px}.meter{height:9px;background:#e8eef5;border-radius:20px;overflow:hidden;margin-top:8px}.meter span{display:block;height:100%;background:var(--teal);width:0}.error{color:#b42318;background:#fff1f0;border:1px solid #ffd0cc;padding:10px;border-radius:9px;font-size:13px;display:none}.loading{opacity:.65;pointer-events:none}
+.clarify{display:none;background:#f0f7ff;border:1px solid #bfdbfe;border-radius:12px;padding:15px;margin-top:15px}.clarify.show{display:block}.clarify h3{margin:0 0 5px;font-size:15px}.clarify p{font-size:13px;color:#52647a;margin:0 0 10px}.choice-list{display:grid;gap:8px}.choice{display:block;text-align:left;width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;background:#fff;color:var(--ink);font:inherit;cursor:pointer}.choice[aria-pressed="true"]{border-color:var(--blue);background:#eff6ff;box-shadow:0 0 0 2px #2563eb20}.clarify textarea{min-height:75px;margin-top:10px}
 footer{max-width:1120px;margin:22px auto 35px;padding:0 20px;color:#718096;font-size:12px}
 @media(max-width:800px){.grid{grid-template-columns:1fr}.status{display:none}}@media(max-width:480px){.row{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}.panel{padding:17px}}
-</style></head>
+@media print{header .status,.actions,.notice,.clarify{display:none!important}body{background:#fff}.panel{box-shadow:none}}
+</style>
+</head>
 <body>
 <header><div><div class="brand">LeanPilot <span>AI</span></div><div class="tag">Continuous improvement, made practical.</div></div><div class="status" id="connection">AI CONNECTION · CHECKING</div></header>
 <main>
@@ -29,7 +33,14 @@ footer{max-width:1120px;margin:22px auto 35px;padding:0 20px;color:#718096;font-
 <div class="row"><div><label for="frequency">How often?</label><select id="frequency"><option>Every day</option><option>Several times a week</option><option>A few times a month</option><option>Occasionally</option></select></div><div><label for="impact">Business impact</label><select id="impact"><option>High — lost sales / major cost</option><option selected>Medium — noticeable disruption</option><option>Low — inconvenience</option></select></div></div>
 <div class="row"><div><label for="baseline">Current baseline (optional)</label><input id="baseline" type="number" min="0" step="any" placeholder="e.g. 30"></div><div><label for="unit">Measurement unit</label><select id="unit"><option>minutes per order</option><option>hours per week</option><option>ZMW per week</option><option>USD per week</option><option>units wasted per week</option><option>defects per 100 units</option></select></div></div>
 <div class="actions"><button class="btn primary" id="analyze">Generate AI improvement plan</button><button class="btn secondary" id="clear">Clear</button></div>
-<div class="error" id="error"></div><div class="notice">The AI provides recommendations, not guaranteed diagnoses. Validate causes with employees and process data before changing operations.</div>
+<div class="error" id="error" role="alert"></div>
+<div class="clarify" id="clarify" aria-live="polite">
+<h3>Let's clarify your objective</h3><p id="clarifyQuestion">The AI needs one more detail before it can recommend useful actions.</p>
+<div class="choice-list" id="clarifyChoices"></div>
+<label for="clarifyOther">Or explain in your own words (optional)</label><textarea id="clarifyOther" placeholder="Add a little more detail..."></textarea>
+<div class="actions"><button class="btn primary" id="continueAnalysis" disabled>Continue to improvement plan</button><button class="btn secondary" id="cancelClarify">Edit original description</button></div>
+</div>
+<div class="notice">The AI provides recommendations, not guaranteed diagnoses. Validate causes with employees and process data before changing operations.</div>
 </section>
 <section class="panel">
 <h2>2. Improvement plan</h2><p class="sub">AI-generated recommendations tailored to the problem you describe.</p>
@@ -41,29 +52,77 @@ footer{max-width:1120px;margin:22px auto 35px;padding:0 20px;color:#718096;font-
 <div class="card"><h3>How to measure success</h3><p id="measure"></p></div>
 <div class="card"><h3>Risks and assumptions</h3><ul id="risks"></ul></div>
 <div class="card"><h3>3. Compare before and after</h3><p>Enter the same metric before and after your improvement test.</p><div class="row"><div><label for="before">Before</label><input id="before" type="number" min="0" step="any"></div><div><label for="after">After</label><input id="after" type="number" min="0" step="any"></div></div><button class="btn secondary" id="calculate" style="margin-top:10px">Calculate change</button><div id="metric" style="font-weight:750;margin-top:10px"></div><div class="meter"><span id="fill"></span></div></div>
-<div class="actions"><button class="btn secondary" id="download">Download plan (.txt)</button><button class="btn secondary" onclick="window.print()">Print / save PDF</button></div>
-</div></section></div></main><footer>LeanPilot AI · AI-assisted operations improvement · Prototype for evaluation and pilot testing</footer>
+<div class="actions"><button class="btn secondary" id="download">Download plan (.txt)</button><button class="btn secondary" id="print">Print / save PDF</button></div>
+</div></section></div></main>
+<footer>LeanPilot AI · AI-assisted operations improvement · Validate recommendations with real process observations and data.</footer>
 <script>
 let latestPlan=null;
+let pendingPayload=null;
+let selectedClarification="";
 const $=id=>document.getElementById(id);
 function showError(msg){$('error').textContent=msg;$('error').style.display='block'}
+function hideError(){$('error').style.display='none'}
 async function checkHealth(){try{let r=await fetch('/api/health');let j=await r.json();$('connection').textContent=j.configured?'AI CONNECTION · READY':'AI CONNECTION · NOT CONFIGURED'}catch{$('connection').textContent='AI CONNECTION · OFFLINE'}}
 function fillList(id,items){$(id).innerHTML='';(items||[]).forEach(t=>{let li=document.createElement('li');li.textContent=t;$(id).appendChild(li)})}
-$('analyze').addEventListener('click',async()=>{
- $('error').style.display='none';let desc=$('description').value.trim();if(desc.length<20){showError('Please describe the operational problem in at least 20 characters.');return}
- let payload={business:$('business').value.trim()||'Unnamed business process',sector:$('sector').value,issue:$('issue').value,description:desc,frequency:$('frequency').value,impact:$('impact').value,baseline:$('baseline').value?Number($('baseline').value):null,unit:$('unit').value};
- $('analyze').textContent='Analyzing…';$('analyze').classList.add('loading');
- try{let response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to generate a plan.');latestPlan=data.plan;render(data.plan,payload)}
- catch(e){showError(e.message+' Check that the server is running and its AI API key is configured.')}
+function showClarification(data,payload){
+ pendingPayload=payload;selectedClarification="";$('clarifyQuestion').textContent=data.clarification_question||"What outcome are you trying to achieve?";
+ $('clarifyChoices').innerHTML="";
+ (data.clarification_options||[]).forEach(option=>{
+  const button=document.createElement('button');button.type='button';button.className='choice';button.textContent=option;button.setAttribute('aria-pressed','false');
+  button.addEventListener('click',()=>{
+   selectedClarification=option;
+   [...$('clarifyChoices').children].forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+   $('continueAnalysis').disabled=false;
+  });
+  $('clarifyChoices').appendChild(button);
+ });
+ $('clarifyOther').value="";$('continueAnalysis').disabled=true;$('clarify').classList.add('show');
+}
+async function requestPlan(payload){
+ hideError();$('analyze').textContent='Analyzing…';$('analyze').classList.add('loading');
+ try{
+  const response=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||'Unable to generate a plan.');
+  if(data.needs_clarification){showClarification(data,payload);return}
+  latestPlan=data;pendingPayload=null;$('clarify').classList.remove('show');render(data,payload);
+ }catch(e){showError(e.message+' Check that the server is running and its AI API key is configured.')}
  finally{$('analyze').textContent='Generate AI improvement plan';$('analyze').classList.remove('loading')}
+}
+$('analyze').addEventListener('click',()=>{
+ hideError();const desc=$('description').value.trim();
+ if(desc.length<20){showError('Please describe the operational problem in at least 20 characters.');return}
+ const payload={business:$('business').value.trim()||'Unnamed business process',sector:$('sector').value,issue:$('issue').value,description:desc,frequency:$('frequency').value,impact:$('impact').value,baseline:$('baseline').value?Number($('baseline').value):null,unit:$('unit').value};
+ requestPlan(payload);
 });
+$('continueAnalysis').addEventListener('click',()=>{
+ if(!pendingPayload)return;
+ const extra=$('clarifyOther').value.trim();
+ const answer=extra||selectedClarification;
+ if(!answer){showError('Choose an option or add a short explanation.');return}
+ pendingPayload.clarification=answer;
+ requestPlan(pendingPayload);
+});
+$('cancelClarify').addEventListener('click',()=>{$('clarify').classList.remove('show');pendingPayload=null});
 function render(p,input){
  $('empty').style.display='none';$('result').classList.add('show');$('priority').textContent='PRIORITY: '+p.priority;$('planTitle').textContent=p.title;$('diagnosis').textContent=p.problem_summary;$('method').textContent=p.method;$('period').textContent=p.pilot_duration;$('first').textContent=p.first_step;
  fillList('causes',p.possible_root_causes);fillList('actions',p.recommended_actions);fillList('risks',p.risks_and_assumptions);$('measure').textContent=p.success_metrics;
  $('before').value=input.baseline??'';$('after').value='';$('metric').textContent='';$('fill').style.width='0%';
 }
-$('calculate').onclick=()=>{let b=Number($('before').value),a=Number($('after').value);if(!Number.isFinite(b)||!Number.isFinite(a)||b<=0||a<0){showError('Enter a baseline greater than zero and a follow-up value of zero or more.');return}let pct=(b-a)/b*100;$('metric').textContent=(pct>=0?'Reduction: ':'Increase: ')+Math.abs(pct).toFixed(1)+'%';$('fill').style.width=Math.max(0,Math.min(100,pct))+'%';};
-$('download').onclick=()=>{if(!latestPlan)return;let p=latestPlan;let txt=`LEANPILOT AI — IMPROVEMENT PLAN\n${p.title}\n\nPROBLEM\n${p.problem_summary}\n\nPOSSIBLE ROOT CAUSES\n${p.possible_root_causes.map(x=>'• '+x).join('\n')}\n\nRECOMMENDED ACTIONS\n${p.recommended_actions.map((x,i)=>(i+1)+'. '+x).join('\n')}\n\nSUCCESS METRICS\n${p.success_metrics}\n\nRISKS & ASSUMPTIONS\n${p.risks_and_assumptions.map(x=>'• '+x).join('\n')}\n\nMETHOD: ${p.method}\nPILOT: ${p.pilot_duration}\n\nValidate all recommendations with real process observations and data.`;let u=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));let a=document.createElement('a');a.href=u;a.download='LeanPilot-AI-improvement-plan.txt';a.click();URL.revokeObjectURL(u)};
-$('clear').onclick=()=>{document.querySelectorAll('input,textarea').forEach(x=>x.value='');$('result').classList.remove('show');$('empty').style.display='block';$('error').style.display='none';latestPlan=null};
+$('calculate').onclick=()=>{
+ const b=Number($('before').value),a=Number($('after').value);
+ if($('before').value===''||$('after').value===''||!Number.isFinite(b)||!Number.isFinite(a)||b<=0||a<0){showError('Enter a baseline greater than zero and a follow-up value of zero or more.');return}
+ const pct=(b-a)/b*100;$('metric').textContent=(pct>=0?'Reduction: ':'Increase: ')+Math.abs(pct).toFixed(1)+'%';$('fill').style.width=Math.max(0,Math.min(100,pct))+'%';
+};
+$('download').onclick=()=>{
+ if(!latestPlan)return;const p=latestPlan;
+ const txt=`LEANPILOT AI — IMPROVEMENT PLAN\n${p.title}\n\nPROBLEM\n${p.problem_summary}\n\nPOSSIBLE ROOT CAUSES\n${(p.possible_root_causes||[]).map(x=>'• '+x).join('\n')}\n\nRECOMMENDED ACTIONS\n${(p.recommended_actions||[]).map((x,i)=>(i+1)+'. '+x).join('\n')}\n\nSUCCESS METRICS\n${p.success_metrics}\n\nRISKS & ASSUMPTIONS\n${(p.risks_and_assumptions||[]).map(x=>'• '+x).join('\n')}\n\nMETHOD: ${p.method}\nPILOT: ${p.pilot_duration}\n\nValidate recommendations with real process observations and data.`;
+ const url=URL.createObjectURL(new Blob([txt],{type:'text/plain'}));const a=document.createElement('a');a.href=url;a.download='LeanPilot-AI-improvement-plan.txt';a.click();URL.revokeObjectURL(url);
+};
+$('print').onclick=()=>window.print();
+$('clear').onclick=()=>{
+ document.querySelectorAll('input,textarea').forEach(x=>x.value='');$('result').classList.remove('show');$('empty').style.display='block';$('error').style.display='none';$('clarify').classList.remove('show');latestPlan=null;pendingPayload=null;selectedClarification="";
+};
 checkHealth();
-</script></body></html>
+</script>
+</body>
+</html>
