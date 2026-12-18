@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080b18">
+  <meta name="description" content="2026: Beyond the Classroom — a reflection on learning Lean, applying continuous improvement, and building LeanPilot AI.">
+  <title>2026: Beyond the Classroom</title>
+  <style>
+    :root {
+      --bg: #080b18;
+      --panel: #11172a;
+      --panel2: #151d35;
+      --text: #f4f6ff;
+      --muted: #b8c0d9;
+      --purple: #9b7cff;
+      --blue: #59b8ff;
+      --gold: #ffd36b;
+      --line: rgba(255,255,255,.13);
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--text); background:
+        radial-gradient(ellipse at 85% 8%, rgba(111,73,255,.20), transparent 30rem),
+        radial-gradient(ellipse at 5% 38%, rgba(48,153,255,.12), transparent 28rem),
+        var(--bg);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+    .topbar { display:flex; justify-content:space-between; align-items:center; padding:22px 0; gap:16px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:800; letter-spacing:-.03em; }
+    .brand-mark { width:34px; height:34px; border-radius:11px; display:grid; place-items:center; background:linear-gradient(135deg,var(--blue),var(--purple)); color:#080b18; font-weight:950; }
+    .topbar a { text-decoration:none; color:var(--muted); font-size:.92rem; }
+    .hero { min-height:590px; display:grid; grid-template-columns:1.1fr .9fr; align-items:center; gap:42px; padding:72px 0 88px; }
+    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:.17em; font-size:.76rem; font-weight:800; }
+    h1 { font-size:clamp(3rem,7vw,5.8rem); line-height:.98; letter-spacing:-.065em; margin:18px 0 22px; }
+    h1 span { background:linear-gradient(95deg,#fff 10%,#a99aff 55%,#65c5ff); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .lead { color:var(--muted); font-size:clamp(1.05rem,2vw,1.22rem); max-width:610px; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; border-radius:999px; padding:12px 19px; text-decoration:none; font-weight:800; border:1px solid var(--line); transition:transform .2s, background .2s; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn.primary { color:#080b18; background:linear-gradient(100deg,#a995ff,#6dc9ff); border:0; }
+    .btn.secondary { color:var(--text); background:rgba(255,255,255,.04); }
+    .hero-art { min-height:360px; position:relative; display:grid; place-items:center; }
+    .orbit { position:absolute; width:min(390px,90%); aspect-ratio:1; border:1px solid rgba(169,149,255,.35); border-radius:50%; transform:rotate(-18deg); }
+    .orbit:before,.orbit:after { content:""; position:absolute; border:1px solid rgba(101,197,255,.25); border-radius:50%; inset:30px; }
+    .orbit:after { inset:65px; border-color:rgba(255,211,107,.22); }
+    .core { position:relative; width:230px; height:230px; border-radius:34px; background:linear-gradient(145deg,#242d50,#11172b 70%); border:1px solid rgba(255,255,255,.2); box-shadow:0 25px 90px rgba(73,83,190,.28); display:flex; flex-direction:column; justify-content:center; align-items:center; transform:rotate(-5deg); }
+    .core-icon { font-size:4.2rem; line-height:1; }
+    .core strong { margin-top:15px; font-size:1.25rem; letter-spacing:-.04em; }
+    .core small { color:var(--muted); }
+    .float { position:absolute; padding:11px 15px; background:#151d35; border:1px solid var(--line); border-radius:14px; box-shadow:0 12px 35px rgba(0,0,0,.25); font-size:.88rem; font-weight:750; }
+    .f1 { top:12%; left:0; color:#b7a5ff; } .f2 { right:0; top:23%; color:#79ceff; } .f3 { bottom:12%; left:8%; color:var(--gold); }
+    section { padding:76px 0; border-top:1px solid var(--line); }
+    .section-kicker { color:var(--blue); font-size:.76rem; letter-spacing:.16em; text-transform:uppercase; font-weight:850; }
+    h2 { font-size:clamp(2rem,4.5vw,3.35rem); line-height:1.05; letter-spacing:-.055em; margin:12px 0 16px; }
+    .section-intro { color:var(--muted); max-width:700px; font-size:1.05rem; }
+    .chapters { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:34px; }
+    .chapter { padding:25px; border:1px solid var(--line); border-radius:22px; background:linear-gradient(150deg,rgba(255,255,255,.055),rgba(255,255,255,.018)); min-height:245px; }
+    .number { color:var(--purple); font-size:.82rem; font-weight:900; letter-spacing:.12em; }
+    .chapter .symbol { font-size:2rem; margin:15px 0 7px; }
+    .chapter h3 { font-size:1.35rem; margin:0 0 8px; }
+    .chapter p { color:var(--muted); margin:0; }
+    .quote { margin:38px 0 0; padding:26px 30px; border-left:3px solid var(--gold); background:rgba(255,211,107,.07); border-radius:0 18px 18px 0; font-size:clamp(1.25rem,3vw,1.8rem); font-weight:750; letter-spacing:-.03em; }
+    .build-grid { display:grid; grid-template-columns:1fr 1fr; gap:30px; align-items:center; margin-top:32px; }
+    .feature-list { list-style:none; padding:0; margin:0; display:grid; gap:15px; }
+    .feature-list li { display:flex; gap:12px; color:var(--muted); }
+    .check { flex:0 0 25px; width:25px; height:25px; display:grid; place-items:center; border-radius:50%; background:rgba(110,205,255,.13); color:var(--blue); font-weight:900; }
+    .product-card { padding:28px; border-radius:24px; background:linear-gradient(145deg,#1c2750,#11172a); border:1px solid rgba(153,130,255,.35); box-shadow:0 20px 65px rgba(50,65,160,.15); }
+    .product-logo { font-size:1.5rem; font-weight:900; letter-spacing:-.04em; }
+    .product-logo span { color:var(--purple); }
+    .mini-dashboard { margin-top:22px; border:1px solid rgba(255,255,255,.13); background:rgba(4,8,20,.45); border-radius:16px; padding:18px; }
+    .bar { height:9px; border-radius:20px; background:linear-gradient(90deg,var(--purple),var(--blue)); margin:12px 0; }
+    .bar.b2 { width:76%; opacity:.75; } .bar.b3 { width:52%; opacity:.5; }
+    .interactive { background:linear-gradient(135deg,rgba(111,73,255,.12),rgba(48,153,255,.08)); }
+    .try-box { margin-top:28px; border:1px solid var(--line); border-radius:22px; padding:25px; background:rgba(10,15,32,.8); }
+    .choices { display:flex; flex-wrap:wrap; gap:10px; margin:18px 0; }
+    .choice { cursor:pointer; border:1px solid var(--line); background:rgba(255,255,255,.04); color:var(--text); border-radius:999px; padding:10px 15px; font:inherit; font-weight:700; }
+    .choice[aria-pressed="true"] { background:rgba(155,124,255,.2); border-color:var(--purple); }
+    .question { min-height:58px; padding:16px 18px; border-radius:14px; background:rgba(255,255,255,.055); color:#e6eaff; }
+    .closing { text-align:center; padding:90px 0 100px; }
+    .closing .section-intro { margin:0 auto; }
+    footer { border-top:1px solid var(--line); color:#8791ae; padding:22px 0 34px; font-size:.85rem; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+    @media(max-width:760px) {
+      .hero { grid-template-columns:1fr; padding:58px 0 68px; gap:12px; }
+      .hero-art { min-height:320px; }
+      .chapters { grid-template-columns:1fr; }
+      .chapter { min-height:0; }
+      .build-grid { grid-template-columns:1fr; }
+      section { padding:60px 0; }
+      .topbar { align-items:flex-start; }
+      .topbar nav { display:none; }
+    }
+    @media(prefers-reduced-motion:reduce) { html{scroll-behavior:auto} *,*:before,*:after{transition:none!important} }
+  </style>
+</head>
+<body>
+  <header class="wrap topbar">
+    <div class="brand"><span class="brand-mark">LP</span><span>2026 / Beyond the Classroom</span></div>
+    <nav><a href="#chapters">The journey</a> &nbsp;·&nbsp; <a href="#leanpilot">LeanPilot AI</a> &nbsp;·&nbsp; <a href="#try">Try it</a></nav>
+  </header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <div class="eyebrow">A 2026 reflection · Fall 2026</div>
+        <h1>From learning Lean to <span>building beyond it.</span></h1>
+        <p class="lead">A course in Continuous Improvement introduced me to Lean principles. The real lesson began when I took those ideas beyond the classroom and started putting them into practice.</p>
+        <div class="actions">
+          <a class="btn primary" href="#chapters">Explore the story ↓</a>
+          <a class="btn secondary" href="https://leanpilot-ai.onrender.com/" target="_blank" rel="noopener">Visit LeanPilot AI ↗</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract illustration representing learning, improvement and building">
+        <div class="orbit"></div>
+        <div class="float f1">01 · LEARN</div>
+        <div class="float f2">02 · APPLY</div>
+        <div class="float f3">03 · BUILD</div>
+        <div class="core"><div class="core-icon">↗</div><strong>Continuous</strong><small>improvement in action</small></div>
+      </div>
+    </div>
+
+    <section id="chapters">
+      <div class="wrap">
+        <div class="section-kicker">The journey</div>
+        <h2>One idea. Three stages.</h2>
+        <p class="section-intro">In Fall 2026, learning about continuous improvement became the starting point for exploring how Lean thinking could be used outside a classroom.</p>
+        <div class="chapters">
+          <article class="chapter">
+            <div class="number">01 / LEARN</div><div class="symbol">📘</div>
+            <h3>Discover Lean</h3>
+            <p>A course in Continuous Improvement introduced me to Lean principles: identifying waste, understanding processes, and focusing on value.</p>
+          </article>
+          <article class="chapter">
+            <div class="number">02 / APPLY</div><div class="symbol">🔎</div>
+            <h3>Look beyond theory</h3>
+            <p>I began thinking about how these ideas could help people recognize everyday operational problems and make meaningful improvements.</p>
+          </article>
+          <article class="chapter">
+            <div class="number">03 / BUILD</div><div class="symbol">🛠️</div>
+            <h3>Make it practical</h3>
+            <p>That curiosity led me to create LeanPilot AI: an early platform exploring how AI can make structured improvement guidance more accessible.</p>
+          </article>
+        </div>
+        <div class="quote">“Learning becomes more meaningful when you put it into practice.”</div>
+      </div>
+    </section>
+
+    <section id="leanpilot">
+      <div class="wrap">
+        <div class="section-kicker">The project</div>
+        <h2>Turning the learning into a tool.</h2>
+        <div class="build-grid">
+          <div>
+            <p class="section-intro">LeanPilot AI is an AI-powered operations improvement workspace. It is designed to help users clarify an operational challenge and explore practical ways to improve a process.</p>
+            <ul class="feature-list">
+              <li><span class="check">✓</span><span><strong>Clarify the problem.</strong> Ask better questions before jumping to solutions.</span></li>
+              <li><span class="check">✓</span><span><strong>Explore improvements.</strong> Generate a structured, AI-assisted improvement plan.</span></li>
+              <li><span class="check">✓</span><span><strong>Think about impact.</strong> Use a before-and-after calculator to explore potential changes.</span></li>
+            </ul>
+            <div class="actions"><a class="btn primary" href="https://leanpilot-ai.onrender.com/" target="_blank" rel="noopener">Explore LeanPilot AI ↗</a></div>
+          </div>
+          <div class="product-card">
+            <div class="product-logo">LeanPilot <span>AI</span></div>
+            <p style="color:var(--muted);margin:6px 0 0">Continuous improvement, made practical.</p>
+            <div class="mini-dashboard" aria-hidden="true">
+              <div style="display:flex;justify-content:space-between;color:#dce4ff;font-weight:750"><span>Operations overview</span><span style="color:#83d4ff">● Workspace</span></div>
+              <div style="font-size:.82rem;color:#aeb9d6;margin-top:18px">Understand the process</div><div class="bar"></div>
+              <div style="font-size:.82rem;color:#aeb9d6">Identify opportunities</div><div class="bar b2"></div>
+              <div style="font-size:.82rem;color:#aeb9d6">Plan the improvement</div><div class="bar b3"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="interactive" id="try">
+      <div class="wrap">
+        <div class="section-kicker">A small invitation to improve</div>
+        <h2>Where would you start?</h2>
+        <p class="section-intro">Choose a process challenge. The first step in improvement is often asking a better question.</p>
+        <div class="try-box">
+          <strong>What would you like to improve?</strong>
+          <div class="choices" role="group" aria-label="Choose an improvement focus">
+            <button class="choice" type="button" data-key="waiting" aria-pressed="true">Long waiting times</button>
+            <button class="choice" type="button" data-key="waste" aria-pressed="false">Too much waste</button>
+            <button class="choice" type="button" data-key="errors" aria-pressed="false">Frequent errors</button>
+            <button class="choice" type="button" data-key="flow" aria-pressed="false">Slow workflow</button>
+          </div>
+          <div class="question" id="question" aria-live="polite">Where does the waiting begin, and what is happening while the work is waiting?</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <div class="section-kicker">What 2026 taught me</div>
+        <h2>Don't stop at understanding.<br><span style="color:var(--blue)">Put the idea to work.</span></h2>
+        <p class="section-intro">This is an early step, not a finished destination. The journey from learning Lean to building LeanPilot AI has shown me the value of turning knowledge into something people can try, question and improve.</p>
+        <div class="actions" style="justify-content:center"><a class="btn primary" href="https://leanpilot-ai.onrender.com/" target="_blank" rel="noopener">See what I'm building ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <span>2026 · Beyond the Classroom</span>
+    <span>Learn → Apply → Build</span>
+  </footer>
+
+  <script>
+    const prompts = {
+      waiting: "Where does the waiting begin, and what is happening while the work is waiting?",
+      waste: "What materials, time or effort are being used without creating value?",
+      errors: "At which step do errors happen most often, and what conditions make them more likely?",
+      flow: "Where does work slow down, stop or get handed back and forth?"
+    };
+    const buttons = document.querySelectorAll(".choice");
+    const output = document.getElementById("question");
+    buttons.forEach(button => {
+      button.addEventListener("click", () => {
+        buttons.forEach(item => item.setAttribute("aria-pressed", "false"));
+        button.setAttribute("aria-pressed", "true");
+        output.textContent = prompts[button.dataset.key];
+      });
+    });
+  </script>
+</body>
+</html>
